@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | المستودع الرقمي</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html">
+          <img src="images/logo.png" alt="شعار الجامعة">
+        </a>
+        <h2>تسجيل الدخول</h2>
+        <p>مرحباً بك في المستودع الرقمي الجامعي</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-envelope" style="color: var(--primary); margin-left: 6px;"></i>
+            البريد الإلكتروني
+          </label>
+          <input type="email" name="email" class="form-input" placeholder="example@univ-eloued.dz" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-lock" style="color: var(--primary); margin-left: 6px;"></i>
+            كلمة المرور
+          </label>
+          <div style="position: relative;">
+            <input type="password" name="password" class="form-input" placeholder="أدخل كلمة المرور" required id="password-input">
+            <button type="button" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;" onclick="togglePasswordVisibility()">
+              <i class="fas fa-eye" id="password-toggle-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text-secondary); cursor: pointer;">
+            <input type="checkbox" style="accent-color: var(--primary);">
+            تذكرني
+          </label>
+          <a href="#" style="font-size: 0.88rem; color: var(--primary); font-weight: 500;">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+          <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+        </button>
+      </form>
+
+      <div class="auth-divider">أو</div>
+
+      <div style="text-align: center;">
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          ليس لديك حساب؟
+          <a href="register.html" style="color: var(--primary); font-weight: 700;"> إنشاء حساب جديد</a>
+        </p>
+      </div>
+
+      <!-- Demo credentials -->
+      <div style="margin-top: 24px; padding: 16px; background: rgba(46,125,111,0.06); border-radius: var(--radius-md); border: 1px solid rgba(46,125,111,0.15);">
+        <h4 style="font-size: 0.85rem; color: var(--primary); margin-bottom: 10px;"><i class="fas fa-info-circle"></i> حسابات تجريبية:</h4>
+        <div style="font-size: 0.82rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;">
+          <div><strong>مدير:</strong> admin@univ-eloued.dz / admin123</div>
+          <div><strong>مشرف:</strong> supervisor@univ-eloued.dz / super123</div>
+          <div><strong>طالب:</strong> student@univ-eloued.dz / student123</div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="index.html" style="font-size: 0.88rem; color: var(--text-muted);">
+          <i class="fas fa-arrow-right"></i> العودة للرئيسية
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+<script src="js/app.js"></script>
+  <script>
+    function togglePasswordVisibility() {
+      const input = document.getElementById('password-input');
+      const icon = document.getElementById('password-toggle-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    }
+  </script>
+</body>
+</html>

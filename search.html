@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بحث متقدم | المستودع الرقمي</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <img src="images/logo.png" alt="شعار الجامعة">
+        <div class="nav-brand-text">
+          <span class="brand-name">المستودع الرقمي الجامعي</span>
+          <span class="brand-sub">جامعة الشهيد حمه لخضر - الوادي</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+        <a href="browse.html" class="nav-link"><i class="fas fa-compass"></i> تصفح</a>
+        <a href="search.html" class="nav-link active"><i class="fas fa-search"></i> بحث متقدم</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" title="تبديل الوضع"><i class="fas fa-moon"></i></button>
+        <div class="auth-buttons" style="display: flex; gap: 8px;">
+          <a href="login.html" class="btn btn-ghost btn-sm"><i class="fas fa-sign-in-alt"></i> دخول</a>
+          <a href="register.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> حساب جديد</a>
+        </div>
+        <div class="user-menu" style="display: none; align-items: center; gap: 10px; cursor: pointer;" onclick="document.getElementById('user-dropdown').classList.toggle('active')">
+          <div class="user-avatar"></div>
+          <span class="user-name" style="font-size: 0.9rem; font-weight: 600;"></span>
+          <div class="dropdown-menu" id="user-dropdown">
+            <a href="dashboard.html" class="dropdown-item"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a>
+            <div class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</div>
+          </div>
+        </div>
+        <button class="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb" style="color: rgba(255,255,255,0.7);">
+        <a href="index.html" style="color: rgba(255,255,255,0.7);"><i class="fas fa-home"></i></a>
+        <span class="separator">/</span>
+        <span class="current" style="color: var(--secondary-light);">بحث متقدم</span>
+      </div>
+      <h1><i class="fas fa-search" style="margin-left: 12px;"></i> بحث متقدم</h1>
+      <p>ابحث بدقة عن الوثائق الأكاديمية باستخدام كلمات مفتاحية وفلاتر متقدمة</p>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section style="position: relative; z-index: 10; margin-top: -30px; padding-bottom: 20px;">
+    <div class="container">
+      <div class="search-box">
+        <div class="search-main">
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="search-input" placeholder="ابحث بالعنوان، المؤلف، الكلمات المفتاحية...">
+          </div>
+          <button class="btn btn-primary btn-lg" id="search-btn">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+        <div class="search-tags">
+          <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 8px;">بحث سريع:</span>
+          <span class="search-tag" onclick="document.getElementById('search-input').value='تعلم عميق'; performSearch();">تعلم عميق</span>
+          <span class="search-tag" onclick="document.getElementById('search-input').value='هندسة'; performSearch();">هندسة</span>
+          <span class="search-tag" onclick="document.getElementById('search-input').value='اقتصاد'; performSearch();">اقتصاد</span>
+          <span class="search-tag" onclick="document.getElementById('search-input').value='بيئة'; performSearch();">بيئة</span>
+          <span class="search-tag" onclick="document.getElementById('search-input').value='قانون'; performSearch();">قانون</span>
+          <span class="search-tag" onclick="document.getElementById('search-input').value='IoT'; performSearch();">IoT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Content -->
+  <div class="sidebar-overlay"></div>
+  <section class="section" style="padding-top: 24px;">
+    <div class="container">
+      <div class="browse-layout">
+        <!-- Mobile Filter Toggle -->
+        <div style="grid-column: 1 / -1;">
+          <button class="filter-toggle-btn">
+            <i class="fas fa-filter"></i> عرض الفلاتر
+          </button>
+        </div>
+        
+        <!-- Sidebar Filters -->
+        <aside class="sidebar-filter" id="browse-filters"></aside>
+
+        <!-- Results -->
+        <main>
+          <div class="results-header">
+            <div>
+              <span class="results-count"><strong id="results-count">0</strong> نتيجة</span>
+            </div>
+            <div class="results-sort">
+              <span style="font-size: 0.88rem; color: var(--text-muted);">ترتيب:</span>
+              <button class="sort-btn active" data-sort="newest">الأحدث</button>
+              <button class="sort-btn" data-sort="downloads">الأكثر تحميلاً</button>
+              <button class="sort-btn" data-sort="views">الأكثر صلة</button>
+            </div>
+          </div>
+          <div id="browse-results"></div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="شعار الجامعة" style="filter: brightness(10);">
+          <p>المستودع الرقمي الجامعي الذكي لجامعة الشهيد حمه لخضر - الوادي.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="browse.html">تصفح</a></li>
+            <li><a href="search.html">بحث متقدم</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">الكليات</h4>
+          <ul class="footer-links">
+            <li><a href="browse.html?faculty=fac-tech">كلية التكنولوجيا</a></li>
+            <li><a href="browse.html?faculty=fac-sci">كلية العلوم الدقيقة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">تواصل معنا</h4>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-envelope"></i> repo@univ-eloued.dz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 المستودع الرقمي - جامعة الشهيد حمه لخضر الوادي. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

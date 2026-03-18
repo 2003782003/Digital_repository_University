@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المستودع الرقمي | جامعة الشهيد حمه لخضر - الوادي</title>
+  <meta name="description" content="المستودع الرقمي الجامعي الذكي - منصة معرفية لجمع وتنظيم الأبحاث والمذكرات والرسائل الجامعية">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <img src="images/logo.png" alt="شعار الجامعة">
+        <div class="nav-brand-text">
+          <span class="brand-name">المستودع الرقمي الجامعي</span>
+          <span class="brand-sub">جامعة الشهيد حمه لخضر - الوادي</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a>
+        <a href="browse.html" class="nav-link"><i class="fas fa-compass"></i> تصفح</a>
+        <a href="search.html" class="nav-link"><i class="fas fa-search"></i> بحث متقدم</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" title="تبديل الوضع"><i class="fas fa-moon"></i></button>
+        <div class="auth-buttons" style="display: flex; gap: 8px;">
+          <a href="login.html" class="btn btn-ghost btn-sm"><i class="fas fa-sign-in-alt"></i> دخول</a>
+          <a href="register.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> حساب جديد</a>
+        </div>
+        <div class="user-menu" style="display: none; align-items: center; gap: 10px; cursor: pointer;" onclick="document.getElementById('user-dropdown').classList.toggle('active')">
+          <div class="user-avatar"></div>
+          <span class="user-name" style="font-size: 0.9rem; font-weight: 600;"></span>
+          <i class="fas fa-chevron-down" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+          <div class="dropdown-menu" id="user-dropdown">
+            <a href="dashboard.html" class="dropdown-item"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a>
+            <div class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</div>
+          </div>
+        </div>
+        <button class="nav-toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <i class="fas fa-star"></i>
+            <span>منصة معرفية أكاديمية متكاملة</span>
+          </div>
+          <h1 class="hero-title">
+            المستودع الرقمي <span>الذكي</span>
+            <br>للمعرفة الأكاديمية
+          </h1>
+          <p class="hero-desc">
+            اكتشف آلاف الأبحاث والمذكرات والرسائل الجامعية من مختلف التخصصات الأكاديمية في جامعة الشهيد حمه لخضر - الوادي. ابحث، تصفح، وحمّل بسهولة تامة.
+          </p>
+          <div class="hero-buttons">
+            <a href="browse.html" class="btn btn-secondary btn-lg">
+              <i class="fas fa-compass"></i> تصفح الكليات
+            </a>
+            <a href="search.html" class="btn btn-lg" style="background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3);">
+              <i class="fas fa-search"></i> بحث متقدم
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-stats-grid">
+            <div class="hero-stat-card">
+              <div class="hero-stat-icon"><i class="fas fa-file-alt"></i></div>
+              <span class="hero-stat-number" data-count="2409">0</span>
+              <span class="hero-stat-label">وثيقة أكاديمية</span>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-icon"><i class="fas fa-university"></i></div>
+              <span class="hero-stat-number" data-count="10">0</span>
+              <span class="hero-stat-label">كلية</span>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-icon"><i class="fas fa-layer-group"></i></div>
+              <span class="hero-stat-number" data-count="40">0</span>
+              <span class="hero-stat-label">تخصص أكاديمي</span>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-icon"><i class="fas fa-download"></i></div>
+              <span class="hero-stat-number" data-count="15420">0</span>
+              <span class="hero-stat-label">عملية تحميل</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-box fade-in">
+        <div class="search-main">
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="home-search" placeholder="ابحث عن مذكرة، أطروحة، مقال علمي..." onkeypress="if(event.key==='Enter') homeSearch()">
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="homeSearch()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+        <div class="search-tags">
+          <span class="search-tag" onclick="document.getElementById('home-search').value='تعلم عميق'; homeSearch();">تعلم عميق</span>
+          <span class="search-tag" onclick="document.getElementById('home-search').value='سياسة نقدية'; homeSearch();">سياسة نقدية</span>
+          <span class="search-tag" onclick="document.getElementById('home-search').value='حماية البيئة'; homeSearch();">حماية البيئة</span>
+          <span class="search-tag" onclick="document.getElementById('home-search').value='إنترنت الأشياء'; homeSearch();">إنترنت الأشياء</span>
+          <span class="search-tag" onclick="document.getElementById('home-search').value='ترجمة أدبية'; homeSearch();">ترجمة أدبية</span>
+          <span class="search-tag" onclick="document.getElementById('home-search').value='فقه إسلامي'; homeSearch();">فقه إسلامي</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculties Section -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 48px;">
+        <h2 class="section-title center fade-in">كليات الجامعة</h2>
+        <p class="section-subtitle center fade-in">استعرض مجموعات الوثائق الأكاديمية حسب الكلية والتخصص</p>
+      </div>
+      <div class="faculties-grid stagger" id="faculties-grid"></div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section-sm" style="background: var(--bg-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="stats-bar fade-in" style="border: none; box-shadow: none; padding: 0; background: transparent;">
+        <div class="stat-item">
+          <div class="stat-number" data-count="2409">0</div>
+          <div class="stat-label">وثيقة أكاديمية</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="10">0</div>
+          <div class="stat-label">كلية جامعية</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="40">0</div>
+          <div class="stat-label">تخصص أكاديمي</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="850">0</div>
+          <div class="stat-label">باحث ومؤلف</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Documents -->
+  <section class="section">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 class="section-title fade-in">أحدث الوثائق</h2>
+          <p class="section-subtitle fade-in">أحدث الأبحاث والمذكرات المضافة إلى المستودع</p>
+        </div>
+        <a href="browse.html" class="btn btn-outline fade-in">
+          عرض الكل <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+      <div id="latest-docs" class="stagger"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" style="background: var(--bg-white); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 48px;">
+        <h2 class="section-title center fade-in">مميزات المنصة</h2>
+        <p class="section-subtitle center fade-in">أدوات متقدمة لتجربة بحث أكاديمي استثنائية</p>
+      </div>
+      <div class="features-grid stagger">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-search-plus"></i></div>
+          <h3 class="feature-title">بحث ذكي متقدم</h3>
+          <p class="feature-desc">محرك بحث متطور يدعم البحث بالكلمات المفتاحية مع فلاتر تصفية متعددة للوصول السريع للوثيقة المطلوبة.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-sitemap"></i></div>
+          <h3 class="feature-title">تصنيف أكاديمي شامل</h3>
+          <p class="feature-desc">تنظيم هرمي للمحتوى حسب الكلية، التخصص، المستوى، ونوع الوثيقة لسهولة التصفح والوصول.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3 class="feature-title">إدارة وصلاحيات</h3>
+          <p class="feature-desc">نظام إدارة متكامل بصلاحيات مختلفة للطلاب والمشرفين والمديرين لضمان جودة المحتوى.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3 class="feature-title">تصميم متجاوب</h3>
+          <p class="feature-desc">واجهة حديثة تتكيف مع جميع الأجهزة من الحاسوب إلى الهاتف مع دعم الوضع الداكن.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-brain"></i></div>
+          <h3 class="feature-title">توصيات ذكية</h3>
+          <p class="feature-desc">نظام توصيات يقترح وثائق مشابهة بناءً على اهتماماتك وسجل تصفحك الأكاديمي.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+          <h3 class="feature-title">إحصائيات شاملة</h3>
+          <p class="feature-desc">لوحة تحكم متقدمة بإحصائيات مفصلة حول المشاهدات، التحميلات، وأداء المحتوى.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="شعار الجامعة" style="filter: brightness(10);">
+          <p>المستودع الرقمي الجامعي الذكي لجامعة الشهيد حمه لخضر - الوادي. منصة أكاديمية شاملة لجمع وتنظيم وعرض الأبحاث والمذكرات والرسائل الجامعية.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="browse.html">تصفح الكليات</a></li>
+            <li><a href="search.html">بحث متقدم</a></li>
+            <li><a href="login.html">تسجيل الدخول</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">الكليات</h4>
+          <ul class="footer-links">
+            <li><a href="browse.html?faculty=fac-tech">كلية التكنولوجيا</a></li>
+            <li><a href="browse.html?faculty=fac-sci">كلية العلوم الدقيقة</a></li>
+            <li><a href="browse.html?faculty=fac-eco">كلية العلوم الاقتصادية</a></li>
+            <li><a href="browse.html?faculty=fac-law">كلية الحقوق</a></li>
+            <li><a href="browse.html?faculty=fac-med">كلية الطب</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">تواصل معنا</h4>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> الوادي، الجزائر</a></li>
+            <li><a href="#"><i class="fas fa-phone"></i> 032 XX XX XX</a></li>
+            <li><a href="#"><i class="fas fa-envelope"></i> repo@univ-eloued.dz</a></li>
+            <li><a href="#"><i class="fas fa-globe"></i> www.univ-eloued.dz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 المستودع الرقمي - جامعة الشهيد حمه لخضر الوادي. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
